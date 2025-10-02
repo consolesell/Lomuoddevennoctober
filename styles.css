@@ -1,0 +1,336 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: background 0.5s;
+}
+
+body.winning {
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+}
+
+body.losing {
+    background: linear-gradient(135deg, #f56565 0%, #c53030 100%);
+}
+
+.container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    padding: 30px;
+    max-width: 800px; /* Increased width for new sections */
+    width: 100%;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2 {
+    text-align: center;
+    color: #4a5568;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+}
+
+h2 {
+    font-size: 1.4em;
+    margin-top: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #2d3748;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+    margin-bottom: 10px;
+}
+
+button:hover {
+    background: #5a67d8;
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    background: #a0aec0;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.status {
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.status.connected {
+    background: #c6f6d5;
+    color: #22543d;
+    animation: pulse 1s infinite;
+}
+
+.status.disconnected {
+    background: #fed7d7;
+    color: #742a2a;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* New: Model Performance Styling */
+.model-performance {
+    margin-bottom: 20px;
+}
+
+.model-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+.model-item {
+    background: #f7fafc;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.progress-bar {
+    background: #e2e8f0;
+    height: 8px;
+    border-radius: 4px;
+    margin: 5px 0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: #48bb78;
+    height: 100%;
+    transition: width 0.3s ease-in-out;
+}
+
+/* New: Advanced Metrics Styling */
+.advanced-metrics {
+    margin-bottom: 20px;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+.metric-card {
+    background: #f7fafc;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+    position: relative;
+}
+
+.metric-card.entropy { background: linear-gradient(135deg, #e9d8fd, #b794f4); }
+.metric-card.volatility { background: linear-gradient(135deg, #fed7aa, #f6ad55); }
+.metric-card.learning-rate { background: linear-gradient(135deg, #bee3f8, #4299e1); }
+.metric-card.confidence { background: linear-gradient(135deg, #c6f6d5, #48bb78); }
+.metric-card.martingale { background: linear-gradient(135deg, #fed7d7, #f56565); }
+
+.metric-icon {
+    font-size: 20px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+/* New: Pattern Memory Styling */
+.pattern-memory {
+    margin-bottom: 20px;
+}
+
+.pattern-info {
+    display: flex;
+    justify-content: space-between;
+    background: #f7fafc;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* New: Risk Status Styling */
+.risk-status {
+    margin-bottom: 20px;
+}
+
+.risk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.risk-item {
+    background: #f7fafc;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.risk-item.circuit-breaker.active {
+    background: #fed7d7;
+    animation: pulse 1s infinite;
+}
+
+.risk-item.consecutive-losses.low { background: #c6f6d5; }
+.risk-item.consecutive-losses.medium { background: #fefcbf; }
+.risk-item.consecutive-losses.high {
+    background: #fed7d7;
+    animation: pulse 1s infinite;
+}
+
+/* New: Model Weights Styling */
+.model-weights {
+    margin-bottom: 20px;
+}
+
+.weights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 10px;
+}
+
+.weight-item {
+    background: #f7fafc;
+    padding: 8px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Existing: Info Grid */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.info-item {
+    background: #f7fafc;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Enhanced: Trade History Table */
+.history {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px;
+    background: #f7fafc;
+    margin-bottom: 15px;
+}
+
+#tradeHistoryTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#tradeHistoryTable th, #tradeHistoryTable td {
+    padding: 8px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 12px;
+    text-align: center;
+}
+
+#tradeHistoryTable th {
+    background: #edf2f7;
+    font-weight: bold;
+}
+
+#tradeHistoryTable tr:last-child td {
+    border-bottom: none;
+}
+
+.low-confidence { background: #fed7d7; }
+.medium-confidence { background: #fefcbf; }
+.high-confidence { background: #c6f6d5; }
+
+.log {
+    background: #2d3748;
+    color: #e2e8f0;
+    padding: 10px;
+    border-radius: 8px;
+    max-height: 150px;
+    overflow-y: auto;
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.log .success { color: #c6f6d5; }
+.log .error { color: #fed7d7; }
+
+@media (max-width: 480px) {
+    .container {
+        padding: 20px;
+    }
+    h1 { font-size: 1.5em; }
+    h2 { font-size: 1.2em; }
+    .model-grid, .metrics-grid, .risk-grid, .weights-grid {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    }
+    #tradeHistoryTable th, #tradeHistoryTable td {
+        font-size: 10px;
+        padding: 5px;
+    }
+}
