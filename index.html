@@ -3,229 +3,266 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deriv Odd/Even Bot</title>
+    <title>Advanced Deriv Trading Bot</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
-        <h1>Deriv Odd/Even Trading Bot</h1>
-        
-        <div id="status" class="status disconnected">Disconnected</div>
-        
-        <div class="form-group">
-            <label for="appId">App ID:</label>
-            <input type="number" id="appId" placeholder="Enter your Deriv App ID">
+        <header>
+            <h1>🤖 Advanced Deriv Trading Bot</h1>
+            <div id="status" class="status disconnected">Disconnected</div>
+        </header>
+
+        <div class="main-grid">
+            <!-- Connection Panel -->
+            <section class="panel connection-panel">
+                <h2>🔌 Connection</h2>
+                <div class="form-group">
+                    <label for="appId">App ID:</label>
+                    <input type="text" id="appId" placeholder="Enter your App ID">
+                </div>
+                <div class="form-group">
+                    <label for="token">API Token:</label>
+                    <input type="password" id="token" placeholder="Enter your API Token">
+                </div>
+                <div class="form-group">
+                    <label for="symbol">Symbol:</label>
+                    <select id="symbol">
+                        <option value="R_10">Volatility 10 Index</option>
+                        <option value="R_25">Volatility 25 Index</option>
+                        <option value="R_50">Volatility 50 Index</option>
+                        <option value="R_75">Volatility 75 Index</option>
+                        <option value="R_100">Volatility 100 Index</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="stake">Base Stake (USD):</label>
+                    <input type="number" id="stake" min="1" value="1">
+                </div>
+                <div class="form-group">
+                    <label for="duration">Duration (ticks):</label>
+                    <input type="number" id="duration" min="1" max="10" value="1">
+                </div>
+                <div class="button-group">
+                    <button id="connectBtn" class="btn btn-primary">Connect</button>
+                    <button id="startBtn" class="btn btn-success" disabled>Start Bot</button>
+                    <button id="stopBtn" class="btn btn-danger" disabled>Stop Bot</button>
+                </div>
+            </section>
+
+            <!-- Account Info Panel -->
+            <section class="panel account-panel">
+                <h2>💰 Account</h2>
+                <div class="account-info">
+                    <div class="info-item">
+                        <span class="label">Balance:</span>
+                        <span id="balance" class="value balance-value">$0.00</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Last Tick:</span>
+                        <span id="lastTick" class="value">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Last Digit:</span>
+                        <span id="lastDigit" class="value digit-value">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Recent Odds (10):</span>
+                        <span id="recentOdds" class="value">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trade Statistics Panel -->
+            <section class="panel stats-panel">
+                <h2>📊 Trade Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card win-card">
+                        <div class="stat-label">Wins</div>
+                        <div id="wins" class="stat-value">0</div>
+                    </div>
+                    <div class="stat-card loss-card">
+                        <div class="stat-label">Losses</div>
+                        <div id="losses" class="stat-value">0</div>
+                    </div>
+                    <div class="stat-card winrate-card">
+                        <div class="stat-label">Win Rate</div>
+                        <div id="winRate" class="stat-value">-</div>
+                    </div>
+                    <div class="stat-card streak-card">
+                        <div class="stat-label">Consecutive Losses</div>
+                        <div id="consecutiveLosses" class="stat-value">0</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Advanced Metrics Panel -->
+            <section class="panel metrics-panel">
+                <h2>🎯 Advanced Metrics</h2>
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <span class="metric-icon">🎲</span>
+                        <div class="metric-content">
+                            <span class="metric-label">Entropy</span>
+                            <span id="entropy" class="metric-value">0.00</span>
+                        </div>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-icon">📈</span>
+                        <div class="metric-content">
+                            <span class="metric-label">Volatility</span>
+                            <span id="volatility" class="metric-value">0.00</span>
+                        </div>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-icon">🧠</span>
+                        <div class="metric-content">
+                            <span class="metric-label">Learning Rate</span>
+                            <span id="learningRate" class="metric-value">0.1500</span>
+                        </div>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-icon">🎚️</span>
+                        <div class="metric-content">
+                            <span class="metric-label">Confidence Threshold</span>
+                            <span id="confidenceThreshold" class="metric-value">62%</span>
+                        </div>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-icon">💵</span>
+                        <div class="metric-content">
+                            <span class="metric-label">Martingale Multiplier</span>
+                            <span id="martingaleMultiplier" class="metric-value">1.0x</span>
+                        </div>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-icon">🔍</span>
+                        <div class="metric-content">
+                            <span class="metric-label">Patterns Stored</span>
+                            <span id="patternsStored" class="metric-value">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Model Performance Panel -->
+            <section class="panel models-panel">
+                <h2>🤖 Model Performance</h2>
+                <div class="models-grid">
+                    <div class="model-card">
+                        <div class="model-header">
+                            <span class="model-name">Statistical</span>
+                            <span id="modelStat" class="model-accuracy">50.0%</span>
+                        </div>
+                        <div class="model-bar">
+                            <div id="modelStatBar" class="model-bar-fill" style="width: 50%"></div>
+                        </div>
+                        <div class="model-weight">Weight: <span id="weightStat">20%</span></div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-header">
+                            <span class="model-name">Markov Chain</span>
+                            <span id="modelMarkov" class="model-accuracy">50.0%</span>
+                        </div>
+                        <div class="model-bar">
+                            <div id="modelMarkovBar" class="model-bar-fill" style="width: 50%"></div>
+                        </div>
+                        <div class="model-weight">Weight: <span id="weightMarkov">20%</span></div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-header">
+                            <span class="model-name">Trend Analysis</span>
+                            <span id="modelTrend" class="model-accuracy">50.0%</span>
+                        </div>
+                        <div class="model-bar">
+                            <div id="modelTrendBar" class="model-bar-fill" style="width: 50%"></div>
+                        </div>
+                        <div class="model-weight">Weight: <span id="weightTrend">15%</span></div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-header">
+                            <span class="model-name">Q-Learning</span>
+                            <span id="modelQlearning" class="model-accuracy">50.0%</span>
+                        </div>
+                        <div class="model-bar">
+                            <div id="modelQlearningBar" class="model-bar-fill" style="width: 50%"></div>
+                        </div>
+                        <div class="model-weight">Weight: <span id="weightQlearning">15%</span></div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-header">
+                            <span class="model-name">Streak Analysis</span>
+                            <span id="modelStreak" class="model-accuracy">50.0%</span>
+                        </div>
+                        <div class="model-bar">
+                            <div id="modelStreakBar" class="model-bar-fill" style="width: 50%"></div>
+                        </div>
+                        <div class="model-weight">Weight: <span id="weightStreak">10%</span></div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-header">
+                            <span class="model-name">Pattern Match</span>
+                            <span id="modelPattern" class="model-accuracy">50.0%</span>
+                        </div>
+                        <div class="model-bar">
+                            <div id="modelPatternBar" class="model-bar-fill" style="width: 50%"></div>
+                        </div>
+                        <div class="model-weight">Weight: <span id="weightPattern">10%</span></div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-header">
+                            <span class="model-name">Entropy</span>
+                            <span id="modelEntropy" class="model-accuracy">50.0%</span>
+                        </div>
+                        <div class="model-bar">
+                            <div id="modelEntropyBar" class="model-bar-fill" style="width: 50%"></div>
+                        </div>
+                        <div class="model-weight">Weight: <span id="weightEntropy">10%</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Risk Status Panel -->
+            <section class="panel risk-panel">
+                <h2>⚠️ Risk Management</h2>
+                <div class="risk-indicators">
+                    <div class="risk-item">
+                        <span class="risk-label">Circuit Breaker:</span>
+                        <span id="circuitBreaker" class="risk-status status-safe">Safe</span>
+                    </div>
+                    <div class="risk-item">
+                        <span class="risk-label">Loss Streak Level:</span>
+                        <span id="streakLevel" class="risk-status status-safe">Level 0</span>
+                    </div>
+                    <div class="risk-item">
+                        <span class="risk-label">Current Stake:</span>
+                        <span id="currentStake" class="risk-status">$1.00</span>
+                    </div>
+                    <div class="risk-item">
+                        <span class="risk-label">Max Stake Limit:</span>
+                        <span id="maxStakeLimit" class="risk-status">$0.00</span>
+                    </div>
+                    <div class="risk-item">
+                        <span class="risk-label">Market Condition:</span>
+                        <span id="marketCondition" class="risk-status status-safe">Normal</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tick History Panel -->
+            <section class="panel history-panel">
+                <h2>📜 Tick History</h2>
+                <div id="historyList" class="history-list">
+                    <div class="history-item">Waiting for ticks...</div>
+                </div>
+            </section>
+
+            <!-- Activity Log Panel -->
+            <section class="panel log-panel">
+                <h2>📝 Activity Log</h2>
+                <div id="log" class="log"></div>
+            </section>
         </div>
-        
-        <div class="form-group">
-            <label for="token">API Token:</label>
-            <input type="password" id="token" placeholder="Enter your API Token (Trading scope required)">
-        </div>
-        
-        <div class="form-group">
-            <label for="symbol">Symbol:</label>
-            <select id="symbol">
-                <option value="R_10">R_10 (Volatility 10)</option>
-                <option value="R_25">R_25 (Volatility 25)</option>
-                <option value="R_50">R_50 (Volatility 50)</option>
-                <option value="R_75">R_75 (Volatility 75)</option>
-                <option value="R_100">R_100 (Volatility 100)</option>
-            </select>
-        </div>
-        
-        <div class="form-group">
-            <label for="stake">Stake Amount (USD):</label>
-            <input type="number" id="stake" placeholder="e.g., 1" step="1" min="1" value="1">
-        </div>
-        
-        <div class="form-group">
-            <label for="duration">Duration (Ticks):</label>
-            <input type="number" id="duration" placeholder="e.g., 1" value="1" min="1" max="5">
-        </div>
-        
-        <button id="connectBtn">Connect & Authorize</button>
-        <button id="startBtn" disabled>Start Bot</button>
-        <button id="stopBtn" disabled>Stop Bot</button>
-        
-        <!-- New: Model Performance Section -->
-        <div class="model-performance">
-            <h2>Model Performance</h2>
-            <div class="model-grid">
-                <div class="model-item">
-                    <span>Statistical</span>
-                    <div class="progress-bar"><div id="stat-accuracy" class="progress-fill" style="width: 0%"></div></div>
-                    <span id="stat-accuracy-text">0%</span>
-                </div>
-                <div class="model-item">
-                    <span>Markov</span>
-                    <div class="progress-bar"><div id="markov-accuracy" class="progress-fill" style="width: 0%"></div></div>
-                    <span id="markov-accuracy-text">0%</span>
-                </div>
-                <div class="model-item">
-                    <span>Trend</span>
-                    <div class="progress-bar"><div id="trend-accuracy" class="progress-fill" style="width: 0%"></div></div>
-                    <span id="trend-accuracy-text">0%</span>
-                </div>
-                <div class="model-item">
-                    <span>Q-Learning</span>
-                    <div class="progress-bar"><div id="qlearning-accuracy" class="progress-fill" style="width: 0%"></div></div>
-                    <span id="qlearning-accuracy-text">0%</span>
-                </div>
-                <div class="model-item">
-                    <span>Streak</span>
-                    <div class="progress-bar"><div id="streak-accuracy" class="progress-fill" style="width: 0%"></div></div>
-                    <span id="streak-accuracy-text">0%</span>
-                </div>
-                <div class="model-item">
-                    <span>Pattern</span>
-                    <div class="progress-bar"><div id="pattern-accuracy" class="progress-fill" style="width: 0%"></div></div>
-                    <span id="pattern-accuracy-text">0%</span>
-                </div>
-                <div class="model-item">
-                    <span>Entropy</span>
-                    <div class="progress-bar"><div id="entropy-accuracy" class="progress-fill" style="width: 0%"></div></div>
-                    <span id="entropy-accuracy-text">0%</span>
-                </div>
-                <div class="model-item">
-                    <span>Cycle</span>
-                    <div class="progress-bar"><div id="cycle-accuracy" class="progress-fill" style="width: 0%"></div></div>
-                    <span id="cycle-accuracy-text">0%</span>
-                </div>
-            </div>
-        </div>
-        
-        <!-- New: Advanced Metrics Display -->
-        <div class="advanced-metrics">
-            <h2>Advanced Metrics</h2>
-            <div class="metrics-grid">
-                <div class="metric-card entropy">
-                    <span class="metric-icon">🧠</span>
-                    <strong>Entropy</strong>
-                    <span id="entropy-value">0.00</span>
-                </div>
-                <div class="metric-card volatility">
-                    <span class="metric-icon">📈</span>
-                    <strong>Volatility</strong>
-                    <span id="volatility-value">0.00</span>
-                </div>
-                <div class="metric-card learning-rate">
-                    <span class="metric-icon">⚙️</span>
-                    <strong>Learning Rate</strong>
-                    <span id="learning-rate-value">0.10</span>
-                </div>
-                <div class="metric-card confidence">
-                    <span class="metric-icon">✅</span>
-                    <strong>Confidence Threshold</strong>
-                    <span id="confidence-threshold-value">0.60</span>
-                </div>
-                <div class="metric-card martingale">
-                    <span class="metric-icon">💸</span>
-                    <strong>Martingale Multiplier</strong>
-                    <span id="martingale-multiplier-value">1.00</span>
-                </div>
-            </div>
-        </div>
-        
-        <!-- New: Pattern Memory Indicator -->
-        <div class="pattern-memory">
-            <h2>Pattern Memory</h2>
-            <div class="pattern-info">
-                <div>
-                    <strong>Stored Patterns:</strong>
-                    <span id="pattern-count">0/100</span>
-                </div>
-                <div>
-                    <strong>Last Pattern Success:</strong>
-                    <span id="last-pattern-success">-</span>
-                </div>
-            </div>
-        </div>
-        
-        <!-- New: Risk Status Panel -->
-        <div class="risk-status">
-            <h2>Risk Status</h2>
-            <div class="risk-grid">
-                <div class="risk-item circuit-breaker">
-                    <strong>Circuit Breaker:</strong>
-                    <span id="circuit-breaker-status">Inactive</span>
-                </div>
-                <div class="risk-item consecutive-losses">
-                    <strong>Consecutive Losses:</strong>
-                    <span id="consecutive-losses-count">0</span>
-                </div>
-                <div class="risk-item stake-breakdown">
-                    <strong>Stake Breakdown:</strong>
-                    <span id="stake-breakdown">Base: $1, Multiplier: 1x</span>
-                </div>
-            </div>
-        </div>
-        
-        <!-- New: Model Weights Visualization -->
-        <div class="model-weights">
-            <h2>Model Weights</h2>
-            <div class="weights-grid">
-                <div class="weight-item"><strong>Stat:</strong> <span id="weight-stat">25%</span></div>
-                <div class="weight-item"><strong>Markov:</strong> <span id="weight-markov">25%</span></div>
-                <div class="weight-item"><strong>Trend:</strong> <span id="weight-trend">20%</span></div>
-                <div class="weight-item"><strong>Q-Learning:</strong> <span id="weight-qlearning">20%</span></div>
-                <div class="weight-item"><strong>Streak:</strong> <span id="weight-streak">10%</span></div>
-                <div class="weight-item"><strong>Pattern:</strong> <span id="weight-pattern">0%</span></div>
-                <div class="weight-item"><strong>Entropy:</strong> <span id="weight-entropy">0%</span></div>
-                <div class="weight-item"><strong>Cycle:</strong> <span id="weight-cycle">0%</span></div>
-            </div>
-        </div>
-        
-        <div class="info-grid">
-            <div class="info-item">
-                <strong>Balance:</strong><br>
-                <span id="balance">$0.00</span>
-            </div>
-            <div class="info-item">
-                <strong>Last Tick:</strong><br>
-                <span id="lastTick">-</span>
-            </div>
-            <div class="info-item">
-                <strong>Last Digit:</strong><br>
-                <span id="lastDigit">-</span>
-            </div>
-            <div class="info-item">
-                <strong>Recent Odds:</strong><br>
-                <span id="recentOdds">0</span>
-            </div>
-            <div class="info-item">
-                <strong>Wins:</strong><br>
-                <span id="wins">0</span>
-            </div>
-            <div class="info-item">
-                <strong>Losses:</strong><br>
-                <span id="losses">0</span>
-            </div>
-            <div class="info-item">
-                <strong>Win Rate:</strong><br>
-                <span id="winRate">-</span>
-            </div>
-        </div>
-        
-        <!-- Enhanced: Trade History Table -->
-        <div class="history">
-            <h2>Trade History (Last 20)</h2>
-            <table id="tradeHistoryTable">
-                <thead>
-                    <tr>
-                        <th>Time</th>
-                        <th>Prediction</th>
-                        <th>Confidence</th>
-                        <th>Models Agreed</th>
-                        <th>Entropy</th>
-                        <th>Stake</th>
-                        <th>Outcome</th>
-                    </tr>
-                </thead>
-                <tbody id="historyList"></tbody>
-            </table>
-        </div>
-        
-        <div class="log" id="log"></div>
     </div>
 
     <script src="script.js"></script>
