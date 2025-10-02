@@ -72,7 +72,7 @@ const baseLearningRate = 0.15;
 const learningRateDecay = 0.9995;
 let currentLearningRate = baseLearningRate;
 const discountFactor = 0.92;
-const baseConfidenceThreshold = 0.52;
+const baseConfidenceThreshold = 0.62;
 const epsilon = 0.05; // Exploration rate for epsilon-greedy
 const cooldownMs = 5000;
 let nextTradeTime = 0;
@@ -81,7 +81,7 @@ let wins = 0;
 let losses = 0;
 let consecutiveLosses = 0;
 const maxMartingaleLevels = 4; // Increased for better recovery
-const martingaleMultiplier = 1.8; // Softer multiplier for risk management
+const martingaleMultiplier = 2; // Softer multiplier for risk management
 
 // Advanced pattern recognition memory
 let patternMemory = [];
